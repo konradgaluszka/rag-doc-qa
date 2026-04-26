@@ -15,9 +15,19 @@ class QdrantStore:
         self.client = QdrantClient(url=url)
         self.collection_name = collection_name
 
-    def ensure_collection(self, vector_size: int) -> None:
+    def is_ready(self) -> bool:
+        try:
+            self.client.get_collections()
+        except Exception:
+            return False
+        return True
+
+    def has_collection(self) -> bool:
         collections = {c.name for c in self.client.get_collections().collections}
-        if self.collection_name not in collections:
+        return self.collection_name in collections
+
+    def ensure_collection(self, vector_size: int) -> None:
+        if not self.has_collection():
             self.client.create_collection(
                 collection_name=self.collection_name,
                 vectors_config=models.VectorParams(size=vector_size, distance=models.Distance.COSINE),
@@ -52,6 +62,8 @@ class QdrantStore:
         query_filter: models.Filter | None,
         score_threshold: float | None,
     ) -> list[dict[str, Any]]:
+        if not self.has_collection():
+            return []
         hits = self.client.query_points(
             collection_name=self.collection_name,
             query=query_vector,
@@ -69,6 +81,8 @@ class QdrantStore:
         ]
 
     def list_documents(self) -> list[dict[str, Any]]:
+        if not self.has_collection():
+            return []
         scroll, _ = self.client.scroll(
             collection_name=self.collection_name,
             with_payload=True,

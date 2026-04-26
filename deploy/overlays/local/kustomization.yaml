@@ -1,0 +1,10 @@
+resources:
+  - ../../base
+
+namespace: rag
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: rag-doc-qa
+      app.kubernetes.io/environment: local
+    includeSelectors: true

@@ -1,0 +1,7 @@
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - qdrant-service.yaml
+  - qdrant-statefulset.yaml
+  - api-service.yaml
+  - api-deployment.yaml

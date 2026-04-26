@@ -30,6 +30,42 @@ Production-oriented Python RAG service that ingests PDF and Markdown, performs c
    curl -X POST http://localhost:8000/query      -H 'Content-Type: application/json'      -d '{"question":"What are the password reset requirements?","debug":true}'
    ```
 
+## Local Kubernetes
+
+Milestone 1 Kubernetes deployment files live under `deploy/`, with helper scripts in `scripts/dev/`.
+
+Prerequisites:
+
+- `docker`
+- `kind`
+- `kubectl`
+
+Bootstrap and deploy:
+
+```bash
+./scripts/dev/cluster-up.sh
+./scripts/dev/build-image.sh
+./scripts/dev/load-image.sh
+./scripts/dev/deploy-local.sh
+```
+
+The local Kubernetes scripts always target the `rag` kind cluster.
+
+Once deployed, the API is exposed on:
+
+```bash
+http://localhost:8000/health
+```
+
+Useful commands:
+
+```bash
+kubectl -n rag get pods
+kubectl -n rag get svc
+kubectl -n rag logs deploy/rag-api
+./scripts/dev/cluster-down.sh
+```
+
 ## Notes
 
 - Default answer generation uses a mock provider that returns grounded text from retrieved context. Set `LLM_PROVIDER=openai` and provide `OPENAI_API_KEY` to use the OpenAI provider.
