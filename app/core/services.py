@@ -41,7 +41,16 @@ def build_services() -> Services:
     indexer = Indexer(store, embedder)
     reranker = Reranker(settings)
     retriever = Retriever(settings, store, embedder, reranker)
-    llm = OpenAIProvider(settings) if settings.llm_provider == 'openai' and settings.openai_api_key else MockLLMProvider()
+
+    if settings.llm_provider == 'openai':
+        if not settings.openai_api_key:
+            raise ValueError('OPENAI_API_KEY must be set when LLM_PROVIDER=openai')
+        llm = OpenAIProvider(settings)
+    elif settings.llm_provider == 'mock':
+        llm = MockLLMProvider()
+    else:
+        raise ValueError(f'Unsupported LLM_PROVIDER: {settings.llm_provider}')
+
     answerer = Answerer(llm, strict_grounding=settings.strict_grounded_answering)
     logger.info('Services initialized')
     return Services(settings, store, loader, indexer, retriever, answerer)

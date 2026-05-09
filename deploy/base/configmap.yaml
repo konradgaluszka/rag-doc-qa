@@ -11,7 +11,7 @@ data:
   QDRANT_COLLECTION: documents
   EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
   RERANKER_MODEL: cross-encoder/ms-marco-MiniLM-L-6-v2
-  LLM_PROVIDER: mock
+  LLM_PROVIDER: openai
   OPENAI_MODEL: gpt-4.1-mini
   CHUNK_SIZE_CHARS: "1200"
   CHUNK_OVERLAP_CHARS: "150"

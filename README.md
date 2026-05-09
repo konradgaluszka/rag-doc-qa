@@ -68,7 +68,8 @@ kubectl -n rag logs deploy/rag-api
 
 ## Notes
 
-- Default answer generation uses a mock provider that returns grounded text from retrieved context. Set `LLM_PROVIDER=openai` and provide `OPENAI_API_KEY` to use the OpenAI provider.
+- The standard app configuration uses `LLM_PROVIDER=openai`.
+- `scripts/dev/deploy-local.sh` reads secret values from the repo `.env` file and syncs the keys listed in [deploy/base/secret-keys.txt](/Users/konradgaluszka/Projects/learning_ai/rag-doc-qa/deploy/base/secret-keys.txt:1) into the `rag-api-secrets` Kubernetes secret in namespace `rag`.
 - The project is designed so you can swap the parser, vector store, or model providers later.
 - Retrieval diagnostics surface likely failure modes such as low-confidence retrieval and duplicate chunk crowding.
 

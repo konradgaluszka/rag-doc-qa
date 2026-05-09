@@ -22,13 +22,9 @@ spec:
           envFrom:
             - configMapRef:
                 name: rag-api-config
-          env:
-            - name: OPENAI_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: rag-api-secrets
-                  key: OPENAI_API_KEY
-                  optional: true
+            - secretRef:
+                name: rag-api-secrets
+                optional: true
           readinessProbe:
             httpGet:
               path: /readyz
