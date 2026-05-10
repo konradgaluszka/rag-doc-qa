@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-worker
+  template:
+    metadata:
+      labels:
+        app: rag-worker
+    spec:
+      containers:
+        - name: rag-worker
+          image: rag-doc-qa:local
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "-m", "app.workers.main"]
+          envFrom:
+            - configMapRef:
+                name: rag-api-config
+            - secretRef:
+                name: rag-api-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              memory: 2Gi
+          volumeMounts:
+            - name: rag-shared-data
+              mountPath: /rag-data
+      volumes:
+        - name: rag-shared-data
+          persistentVolumeClaim:
+            claimName: rag-shared-data

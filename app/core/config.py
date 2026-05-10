@@ -36,6 +36,9 @@ class Settings(BaseSettings):
 
     data_dir: Path = Field(default=Path('./data/sample_docs'), alias='DATA_DIR')
     upload_dir: Path = Field(default=Path('./data/uploads'), alias='UPLOAD_DIR')
+    object_store_dir: Path = Field(default=Path('./data/objects'), alias='OBJECT_STORE_DIR')
+    metadata_db_path: Path = Field(default=Path('./data/metadata.db'), alias='METADATA_DB_PATH')
+    worker_poll_interval_seconds: float = Field(default=2.0, alias='WORKER_POLL_INTERVAL_SECONDS')
 
 
 @lru_cache(maxsize=1)
@@ -43,4 +46,6 @@ def get_settings() -> Settings:
     settings = Settings()
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
     settings.data_dir.mkdir(parents=True, exist_ok=True)
+    settings.object_store_dir.mkdir(parents=True, exist_ok=True)
+    settings.metadata_db_path.parent.mkdir(parents=True, exist_ok=True)
     return settings

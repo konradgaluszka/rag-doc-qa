@@ -12,7 +12,7 @@ Production-oriented Python RAG service that ingests PDF and Markdown, performs c
 - Cross-encoder reranking
 - Citation grounding
 - Retrieval diagnostics and failure-mode hints
-- FastAPI service, Docker, and tests
+- FastAPI API plus a separate ingestion worker, Docker, and tests
 
 ## Quick start
 
@@ -23,7 +23,13 @@ Production-oriented Python RAG service that ingests PDF and Markdown, performs c
    ```
 3. Ingest the sample docs:
    ```bash
-   curl -X POST http://localhost:8000/ingest/folder      -H 'Content-Type: application/json'      -d '{"folder_path":"./data/sample_docs","recursive":true}'
+   curl -X POST http://localhost:8000/ingest/folder \
+     -H 'Content-Type: application/json' \
+     -d '{"folder_path":"./data/sample_docs","recursive":true}'
+   ```
+   The response contains queued `job_id` values. Inspect a job with:
+   ```bash
+   curl http://localhost:8000/ingestion/jobs/<job_id>
    ```
 4. Query the API:
    ```bash
@@ -63,6 +69,7 @@ Useful commands:
 kubectl -n rag get pods
 kubectl -n rag get svc
 kubectl -n rag logs deploy/rag-api
+kubectl -n rag logs deploy/rag-worker
 ./scripts/dev/cluster-down.sh
 ```
 
@@ -70,6 +77,7 @@ kubectl -n rag logs deploy/rag-api
 
 - The standard app configuration uses `LLM_PROVIDER=openai`.
 - `scripts/dev/deploy-local.sh` reads secret values from the repo `.env` file and syncs the keys listed in [deploy/base/secret-keys.txt](/Users/konradgaluszka/Projects/learning_ai/rag-doc-qa/deploy/base/secret-keys.txt:1) into the `rag-api-secrets` Kubernetes secret in namespace `rag`.
+- Ingestion is asynchronous. `POST /ingest/files` and `POST /ingest/folder` return queued job IDs, and `rag-worker` performs parsing, chunking, embedding, and indexing out of band.
 - The project is designed so you can swap the parser, vector store, or model providers later.
 - Retrieval diagnostics surface likely failure modes such as low-confidence retrieval and duplicate chunk crowding.
 

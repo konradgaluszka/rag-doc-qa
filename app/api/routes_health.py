@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.core.services import get_services
+from app.core.services import ApiServices, get_api_services
 
 router = APIRouter()
 
@@ -16,7 +16,7 @@ def livez() -> dict[str, str]:
 
 
 @router.get('/readyz')
-def readyz(services=Depends(get_services)) -> dict[str, str]:
+def readyz(services: ApiServices = Depends(get_api_services)) -> dict[str, str]:
     if not services.store.is_ready():
         raise HTTPException(status_code=503, detail='Qdrant is not ready')
     return {'status': 'ok'}

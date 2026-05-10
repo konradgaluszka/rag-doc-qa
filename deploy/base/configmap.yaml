@@ -21,4 +21,7 @@ data:
   MIN_VECTOR_SCORE: "0.2"
   STRICT_GROUNDED_ANSWERING: "true"
   DATA_DIR: ./data/sample_docs
-  UPLOAD_DIR: ./data/uploads
+  UPLOAD_DIR: /rag-data/uploads
+  OBJECT_STORE_DIR: /rag-data/objects
+  METADATA_DB_PATH: /rag-data/metadata.db
+  WORKER_POLL_INTERVAL_SECONDS: "2"

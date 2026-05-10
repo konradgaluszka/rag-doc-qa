@@ -52,9 +52,36 @@ class DocumentSummary(BaseModel):
     source_path: str
     file_type: str
     chunk_count: int
+    status: str | None = None
 
 
 class IngestResponse(BaseModel):
     ingested_documents: int
     ingested_chunks: int
     documents: list[DocumentSummary]
+
+
+class IngestionJobSubmission(BaseModel):
+    job_id: str
+    document_id: str
+    status: str
+    source_path: str
+    requested_at: datetime
+
+
+class IngestionSubmissionResponse(BaseModel):
+    jobs: list[IngestionJobSubmission]
+
+
+class IngestionJobStatusResponse(BaseModel):
+    job_id: str
+    document_id: str
+    status: str
+    source_path: str
+    title: str
+    file_type: str
+    error_message: str | None = None
+    ingested_chunks: int | None = None
+    requested_at: datetime
+    started_at: datetime | None = None
+    finished_at: datetime | None = None

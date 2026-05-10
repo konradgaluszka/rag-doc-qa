@@ -50,7 +50,9 @@ kubectl -n "${NAMESPACE}" create secret generic "${SECRET_NAME}" \
   --dry-run=client -o yaml | kubectl apply -f -
 kubectl apply -k "${ROOT_DIR}/deploy/overlays/local"
 kubectl -n "${NAMESPACE}" rollout restart deployment/rag-api
+kubectl -n "${NAMESPACE}" rollout restart deployment/rag-worker
 kubectl -n "${NAMESPACE}" rollout status deployment/rag-api --timeout=180s
+kubectl -n "${NAMESPACE}" rollout status deployment/rag-worker --timeout=180s
 
 echo "Deployment applied"
 echo "API service: http://localhost:8000/health"

@@ -1,7 +1,9 @@
 resources:
   - namespace.yaml
+  - shared-data-pvc.yaml
   - configmap.yaml
   - qdrant-service.yaml
   - qdrant-statefulset.yaml
   - api-service.yaml
   - api-deployment.yaml
+  - worker-deployment.yaml

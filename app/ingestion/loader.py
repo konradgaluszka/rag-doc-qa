@@ -15,10 +15,26 @@ class Loader:
     def __init__(self, chunker: Chunker) -> None:
         self.chunker = chunker
 
-    def load_file(self, path: Path) -> tuple[dict, list[Chunk]]:
+    def load_file(
+        self,
+        path: Path,
+        *,
+        document_id: str | None = None,
+        source_path: str | None = None,
+        title: str | None = None,
+        tags: list[str] | None = None,
+    ) -> tuple[dict, list[Chunk]]:
         if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
             raise IngestionError(f'Unsupported file type: {path.suffix}')
         metadata = build_document_metadata(path)
+        if document_id is not None:
+            metadata.document_id = document_id
+        if source_path is not None:
+            metadata.source_path = source_path
+        if title is not None:
+            metadata.title = title
+        if tags is not None:
+            metadata.tags = tags
         if path.suffix.lower() in {'.md', '.markdown'}:
             elements = parse_markdown(path)
         else:
